@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#162436"><meta name="description" content="Reserva servicios de saneamiento ambiental y control de plagas.">
+  <title>Reserva 360° | INOCUIDAD 360°</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topbar"><a class="brand" href="#"><span class="brand-mark">360°</span><span><strong>RESERVA <em>360°</em></strong><small>INOCUIDAD 360°</small></span></a><div class="account-area"><span id="session-label">No has iniciado sesión</span><button id="logout-btn" class="btn ghost hidden" type="button">Cerrar sesión</button></div></header>
+<main class="wrap">
+  <section class="hero"><div><span class="eyebrow">AGENDA DE SERVICIOS TÉCNICOS</span><h1>Reserva tu servicio de <span>asesoramiento y control de plagas.</span></h1><p>Coordina servicios de saneamiento ambiental desde cualquier lugar. Selecciona el servicio, el horario y envía tu solicitud.</p><div class="tags"><span>✓ Lunes a domingo</span><span>✓ 09:00 a 17:00</span><span>✓ Presencial o virtual</span></div></div><div class="hero-mark"><div class="orbit"></div><div class="shield">✓</div><b>360°</b></div></section>
+  <section class="section-head"><div><span class="eyebrow">RESERVAS EN LÍNEA</span><h2>Programa tu servicio</h2></div><span class="pill">Una sola pantalla · Adaptada a celular</span></section>
+  <div class="layout">
+    <section class="panel form-panel"><form id="booking-form">
+      <div class="form-section"><div class="step"><i>1</i><div><h3>Selecciona el servicio</h3><p>¿En qué podemos ayudarte?</p></div></div>
+        <label for="service">Tipo de servicio</label><select id="service" required><option value="">Selecciona un servicio</option><option>Saneamiento ambiental</option><option>Control de roedores</option><option>Desinsectación</option><option>Desinfección</option><option>Limpieza de reservorios y cisternas</option><option>Asesoramiento técnico</option><option>Capacitaciones</option></select>
+        <div class="two"><div><label for="modality">Modalidad</label><select id="modality"><option>Presencial</option><option>Virtual</option></select></div><div><label for="duration">Duración estimada</label><select id="duration"></select></div></div><p id="booking-rule" class="hint">Los servicios presenciales requieren confirmación del equipo.</p>
+      </div>
+      <div class="form-section"><div class="step"><i>2</i><div><h3>Elige fecha y horario</h3><p>Atención todos los días, de 09:00 a 17:00.</p></div></div>
+        <label for="booking-date">Fecha del servicio</label><input id="booking-date" type="date" required><label for="booking-time">Hora de inicio</label><select id="booking-time" required><option value="">Primero selecciona una fecha</option></select><p id="availability-note" class="hint">Selecciona un servicio y fecha para consultar horarios.</p>
+      </div>
+      <div class="form-section"><div class="step"><i>3</i><div><h3>Tus datos</h3><p>Regístrate o inicia sesión para guardar tu historial.</p></div></div>
+        <div id="auth-box" class="auth-box"><div class="tabs"><button type="button" class="tab active" data-mode="register">Crear cuenta</button><button type="button" class="tab" data-mode="login">Iniciar sesión</button></div>
+          <div id="register-fields"><label for="client-name">Nombre y apellido</label><input id="client-name" autocomplete="name" placeholder="Ej. María Pérez"><label for="company">Empresa (opcional)</label><input id="company" autocomplete="organization" placeholder="Nombre de tu empresa"></div>
+          <label for="identity">Correo electrónico o celular</label><input id="identity" autocomplete="username" placeholder="correo@empresa.com o 9XXXXXXXX" required><label for="password">Contraseña</label><input id="password" type="password" minlength="6" autocomplete="new-password" placeholder="Mínimo 6 caracteres" required><button id="auth-submit" class="btn secondary full" type="button">Crear cuenta</button><p class="micro">Demo: la cuenta y las reservas se guardan solo en este navegador.</p>
+        </div><div id="logged-user" class="logged-user hidden"></div>
+        <label for="location">Dirección o sede (si es presencial)</label><input id="location" placeholder="Distrito, ciudad y dirección"><label for="notes">Comentarios (opcional)</label><textarea id="notes" rows="3" placeholder="Cuéntanos brevemente qué necesitas..."></textarea>
+      </div>
+      <button id="reserve-btn" class="btn primary full" type="submit">Solicitar reserva <span>→</span></button><p class="micro center">Las solicitudes presenciales quedan pendientes hasta confirmar disponibilidad.</p><div id="feedback" class="feedback hidden" role="status" aria-live="polite"></div>
+    </form></section>
+    <aside class="side">
+      <section class="panel info"><span class="eyebrow">ASÍ FUNCIONA</span><h3>Una coordinación más sencilla.</h3><div class="benefit"><b>01</b><div><strong>Elige tu servicio</strong><p>Selecciona el tipo de atención y modalidad.</p></div></div><div class="benefit"><b>02</b><div><strong>Selecciona un horario</strong><p>Consulta los espacios disponibles.</p></div></div><div class="benefit"><b>03</b><div><strong>Recibe coordinación</strong><p>Te contactaremos para confirmar o reprogramar.</p></div></div></section>
+      <section class="panel contact"><div class="wa-icon">↗</div><h3>¿Prefieres coordinar por WhatsApp?</h3><p>Envíanos tu consulta y nuestro equipo te ayudará con la reserva.</p><a id="whatsapp-link" class="btn whatsapp full" href="#" target="_blank" rel="noopener">Continuar por WhatsApp</a><small>Configura el número comercial en app.js antes de publicar.</small></section>
+      <section class="panel hours"><span>HORARIO DE ATENCIÓN</span><strong>Lunes a domingo</strong><b>09:00 — 17:00</b><p>Hora local de Perú (UTC−5).</p></section>
+    </aside>
+  </div>
+  <section id="my-bookings" class="panel history hidden"><div class="section-head"><div><span class="eyebrow">TU CUENTA</span><h2>Mis solicitudes</h2></div><span id="history-count" class="pill">0 reservas</span></div><div id="booking-list"></div></section>
+</main><footer><span>© <span id="year"></span> INOCUIDAD 360°</span><span>Prevención · Control · Saneamiento ambiental</span></footer><script src="app.js"></script>
+</body></html>
